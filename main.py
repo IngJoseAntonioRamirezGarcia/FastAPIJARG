@@ -63,7 +63,7 @@ def login(user: User):
 
 @app.get("/", tags=['inicio'])
 def read_root():
-    return FileResponse("frontend/index.html")
+    return FileResponse("Frontend/index.html")
 
 @app.get('/movies', tags=['Movies:'], dependencies=[Depends(BearerJWT())])
 def get_movies():
