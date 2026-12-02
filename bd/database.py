@@ -7,7 +7,9 @@ databaseUrl = os.getenv("DATABASE_URL")
 
 if databaseUrl:
     if databaseUrl.startswith("postgres://"):
-        databaseUrl = databaseUrl.replace("postgres://", "postgresql://", 1)
+        databaseUrl = databaseUrl.replace("postgres://", "postgresql+psycopg://", 1)
+    elif databaseUrl.startswith("postgresql://"):
+        databaseUrl = databaseUrl.replace("postgresql://", "postgresql+psycopg://", 1)
     engine = create_engine(databaseUrl, echo=True)
 else:
     sqliteName = '../movies.sqlite'
